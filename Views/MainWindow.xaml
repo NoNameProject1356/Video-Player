@@ -1,0 +1,71 @@
+﻿<Window x:Class="Hugo_Ksennikovs_Video_Player.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Hugo_Ksennikovs_Video_Player"
+        mc:Ignorable="d"
+        Title="Video Player" Height="450" Width="925" Background="White">
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <!--<Menu Grid.Row="0">
+                <MenuItem Header="Player" Command="{Binding SetPlayerViewModel}"></MenuItem>
+                <MenuItem Header="Media" Command="{Binding SetMediaViewModel}"></MenuItem>
+                <MenuItem Header="Settings" Command="{Binding SetSettingsViewModel}"></MenuItem>
+                <MenuItem Header="File">
+                <MenuItem Header="Save Playlist" Command="{Binding MediaVM.SavePlaylistsCommand}"></MenuItem>
+                <MenuItem Header="Load Playlist" Command="{Binding MediaVM.LoadPlaylistsCommand}"></MenuItem>
+                </MenuItem>
+                <MenuItem Header="Video">
+                    <MenuItem Header="Playback">
+                        <MenuItem Header="Play next videos" IsCheckable="True" IsChecked="{Binding PlayerVM.IsNextMode, Mode=TwoWay}" Command="{Binding PlayerVM.PlayNextVideos}"></MenuItem>
+                        <MenuItem Header="Play random videos" IsCheckable="True" IsChecked="{Binding PlayerVM.IsRandomMode}" Command="{Binding PlayerVM.PlayRandomVideos}"></MenuItem>
+                    </MenuItem>
+
+                    <MenuItem Header="Video information"></MenuItem>
+                </MenuItem>
+            </Menu>-->
+
+        <Menu Grid.Row="0">
+            <MenuItem Header="Player" Command="{Binding SetPlayerViewModel}"></MenuItem>
+            <MenuItem Header="Media" Command="{Binding SetMediaViewModel}"></MenuItem>
+            <MenuItem Header="Settings" Command="{Binding SetSettingsViewModel}"></MenuItem>
+
+            <MenuItem Header="File">
+                <MenuItem Header="Save Playlist" Command="{Binding MediaVM.SavePlaylistsCommand}"></MenuItem>
+                <MenuItem Header="Load Playlist" Command="{Binding MediaVM.LoadPlaylistsCommand}"></MenuItem>
+            </MenuItem>
+
+            <MenuItem Header="Video">
+                <MenuItem Header="Playback">
+                    <MenuItem Header="Play next videos" IsCheckable="True" Command="{Binding PlayerVM.PlayNextVideos}"></MenuItem>
+                    <MenuItem Header="Play random videos" IsCheckable="True" Command="{Binding PlayerVM.PlayRandomVideos}"></MenuItem>
+                </MenuItem>
+                <MenuItem Header="Video information" Command="{Binding ShowVideoInfoCommand}"></MenuItem>
+            </MenuItem>
+        </Menu>
+
+        <ContentControl Grid.Row="1" Content="{Binding CurrentViewModel}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"></ContentControl>
+    </Grid>
+
+    <Window.InputBindings>
+
+        <KeyBinding Key="Space" Command="{Binding PlayerVM.PauseVideoCommand}" />
+
+        <KeyBinding Key="Left" Command="{Binding PlayerVM.SeekBackwardCommand}"/>
+
+        <KeyBinding Key="Right" Command="{Binding PlayerVM.SeekForwardCommand}"/>
+
+        <KeyBinding Key="Up" Command="{Binding PlayerVM.VolumeUpCommand}" />
+
+        <KeyBinding Key="Down" Command="{Binding PlayerVM.VolumeDownCommand}" />
+
+        <KeyBinding Key="F" Command="{Binding ToggleFullscreenCommand}" />
+
+    </Window.InputBindings>
+
+</Window>

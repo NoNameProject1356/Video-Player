@@ -1,0 +1,28 @@
+﻿<Application x:Class="Hugo_Ksennikovs_Video_Player.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Hugo_Ksennikovs_Video_Player"
+             xmlns:v="clr-namespace:Hugo_Ksennikovs_Video_Player.Views"
+             xmlns:vm="clr-namespace:Hugo_Ksennikovs_Video_Player.ViewModels"
+             StartupUri="Views/MainWindow.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <DataTemplate DataType="{x:Type vm:PlayerViewModel}">
+                <v:PlayerView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type vm:MediaViewModel}">
+                <v:MediaView/>
+            </DataTemplate>
+
+            <!--<DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+                <v:SettingsView/>
+            </DataTemplate>-->
+
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Themes/LightTheme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
